@@ -220,21 +220,24 @@ const observer = new IntersectionObserver((entries) => {
 fadeEls.forEach(el => observer.observe(el));
 
 // =====================
-// スムーズスクロール
+// スムーズスクロール（PCのみ）
 // =====================
-let currentY = 0;
-let targetY = 0;
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  let currentY = 0;
+  let targetY = 0;
 
-window.addEventListener('wheel', (e) => {
-  e.preventDefault();
-  targetY += e.deltaY * 0.5;
-  targetY = Math.max(0, Math.min(targetY, document.body.scrollHeight - window.innerHeight));
-}, { passive: false });
+  window.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    targetY += e.deltaY * 0.5;
+    targetY = Math.max(0, Math.min(targetY, document.body.scrollHeight - window.innerHeight));
+  }, { passive: false });
 
-function smoothScroll() {
-  currentY += (targetY - currentY) * 0.08;
-  window.scrollTo(0, currentY);
-  requestAnimationFrame(smoothScroll);
+  function smoothScroll() {
+    currentY += (targetY - currentY) * 0.08;
+    window.scrollTo(0, currentY);
+    requestAnimationFrame(smoothScroll);
+  }
+
+  smoothScroll();
 }
 
-smoothScroll();
