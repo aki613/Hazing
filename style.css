@@ -632,6 +632,12 @@ body {
   opacity: 0.4;
 }
 
+/* スマホではカーソル非表示 */
+@media (max-width: 767px) {
+  * { cursor: auto; }
+  .custom-cursor { display: none; }
+}
+
 /* =====================
    スクロールアニメーション
 ===================== */
@@ -656,9 +662,10 @@ body {
   font-family: var(--font-jp);
   font-size: 1rem;
   font-weight: 300;
-  letter-spacing: 0.85em;
+  letter-spacing: 0.3em;
   color: #ffffff;
   text-align: center;
   z-index: 20;
-  white-space: nowrap;
+  padding: 0 1.5rem;
+  /* white-space: nowrap; */
 }
