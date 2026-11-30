@@ -49,7 +49,7 @@ document.querySelectorAll('a[href]').forEach(link => {
 const slideshow = document.querySelector('.slideshow');
 
 if (slideshow) {
-  const NUM_PHOTOS = 24;
+  const NUM_PHOTOS = 30;
   const INTERVAL = 5000;
   const slides = [];
 
@@ -81,7 +81,7 @@ if (slideshow) {
 const grid = document.getElementById('galleryGrid');
 
 if (grid) {
-  const NUM_PHOTOS = 24;
+  const NUM_PHOTOS = 30;
   const photoNums = [];
 
   for (let i = NUM_PHOTOS; i >= 1; i--) {
